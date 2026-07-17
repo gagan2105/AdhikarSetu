@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdhikarSetu — Voice Bridge to Government Schemes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F3EA;
+    --paper-dim:#EDE6D6;
+    --ink:#211D17;
+    --ink-soft:#5B5548;
+    --green:#0B5D3B;
+    --green-deep:#083F28;
+    --yellow:#F0A202;
+    --yellow-deep:#C97F00;
+    --sky:#3E7CB1;
+    --rust:#B5502E;
+    --line: rgba(33,29,23,0.14);
+    --radius-post: 10px 10px 3px 3px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Hind',sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3,.display{
+    font-family:'Teko',sans-serif;
+    font-weight:600;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--green-deep);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+
+  /* ===== TOP BAR ===== */
+  .topbar{
+    background:var(--green-deep);
+    color:var(--paper);
+    border-bottom:4px solid var(--yellow);
+  }
+  .topbar-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;max-width:1100px;margin:0 auto;
+  }
+  .wordmark{
+    font-family:'Teko',sans-serif;font-size:32px;font-weight:700;
+    letter-spacing:0.02em; color:var(--paper); display:flex; align-items:baseline; gap:8px;
+  }
+  .wordmark span{color:var(--yellow);}
+  .tagline{font-size:12px;color:var(--paper-dim);opacity:0.8;font-family:'Hind',sans-serif;}
+  .lang-pill{
+    background:var(--green);border:1px solid rgba(247,243,234,0.25);color:var(--paper);
+    padding:6px 12px;border-radius:999px;font-size:13px;display:flex;gap:8px;align-items:center;
+  }
+  .lang-pill select{background:transparent;color:var(--paper);border:none;font-family:'Hind',sans-serif;font-size:13px;}
+  .lang-pill select option{color:var(--ink);}
+
+  /* ===== HERO / BRIDGE ===== */
+  .hero{padding:56px 0 40px;position:relative;overflow:hidden;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:40px;align-items:center;}
+  @media(max-width:860px){.hero-grid{grid-template-columns:1fr;}}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--rust);margin-bottom:10px;
+  }
+  .hero h1{font-size:clamp(48px,7vw,84px);line-height:0.92;margin:0 0 16px;}
+  .hero p.lead{font-size:18px;color:var(--ink-soft);max-width:46ch;margin:0 0 26px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'Hind',sans-serif;font-weight:600;font-size:15px;
+    padding:13px 22px;border-radius:8px;border:2px solid var(--green-deep);
+    cursor:pointer;transition:transform .15s ease, box-shadow .15s ease;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--green-deep);color:var(--paper);}
+  .btn-primary:hover{box-shadow:4px 4px 0 var(--yellow);}
+  .btn-secondary{background:var(--paper);color:var(--green-deep);}
+  .btn-secondary:hover{box-shadow:4px 4px 0 var(--green-deep);}
+  .btn:disabled{opacity:0.45;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  /* bridge svg signature */
+  .bridge-box{position:relative;}
+  .bridge-caption{
+    text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink-soft);
+    margin-top:6px;letter-spacing:0.05em;
+  }
+
+  /* ===== MILESTONE POST NAV ===== */
+  .post-nav{display:flex;gap:18px;margin:8px 0 48px;flex-wrap:wrap;}
+  .post{
+    flex:1;min-width:230px;
+    background:var(--green);color:var(--paper);
+    border-radius:var(--radius-post);
+    padding:20px 20px 16px;
+    border-bottom:8px solid var(--green-deep);
+    cursor:pointer;transition:transform .15s ease;
+    position:relative;
+  }
+  .post:hover{transform:translateY(-4px);}
+  .post.active{background:var(--yellow-deep);border-bottom-color:#8C5B00;}
+  .post .num{font-family:'IBM Plex Mono',monospace;font-size:12px;opacity:0.75;}
+  .post h3{color:var(--paper);margin:6px 0 4px;font-size:26px;}
+  .post p{margin:0;font-size:13.5px;opacity:0.9;}
+
+  /* ===== SECTION SHELL ===== */
+  section.panel{padding:10px 0 64px;}
+  .panel-head{margin-bottom:22px;}
+  .panel-head .eyebrow{margin-bottom:6px;}
+  .panel-head h2{font-size:38px;margin:0;}
+  .panel-head p{color:var(--ink-soft);max-width:62ch;margin:8px 0 0;}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-post);
+    padding:22px;
+  }
+
+  /* input area */
+  .input-shell{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius-post);
+    padding:18px;display:flex;flex-direction:column;gap:12px;
+  }
+  textarea{
+    width:100%;border:1px solid var(--line);border-radius:8px;padding:12px 14px;
+    font-family:'Hind',sans-serif;font-size:15.5px;resize:vertical;min-height:96px;
+    background:var(--paper);color:var(--ink);
+  }
+  textarea:focus, select:focus, button:focus-visible{outline:3px solid var(--sky);outline-offset:2px;}
+  .input-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .mic-btn{
+    width:52px;height:52px;border-radius:50%;border:2px solid var(--green-deep);
+    background:var(--paper);color:var(--green-deep);font-size:20px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:all .15s ease;
+  }
+  .mic-btn.listening{
+    background:var(--rust);border-color:var(--rust);color:#fff;
+    animation:pulse 1.2s infinite;
+  }
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(181,80,46,0.5);}70%{box-shadow:0 0 0 14px rgba(181,80,46,0);}100%{box-shadow:0 0 0 0 rgba(181,80,46,0);}}
+  .hint{font-size:12.5px;color:var(--ink-soft);font-family:'IBM Plex Mono',monospace;}
+
+  .status-line{
+    display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft);
+    padding:10px 0;
+  }
+  .spinner{
+    width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--green-deep);
+    border-radius:50%;animation:spin 0.8s linear infinite;flex-shrink:0;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  /* fact chips */
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{
+    background:var(--paper-dim);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;font-size:12.5px;font-family:'IBM Plex Mono',monospace;color:var(--ink);
+  }
+  .chip b{color:var(--green-deep);}
+
+  /* scheme results */
+  .scheme-list{display:flex;flex-direction:column;gap:14px;margin-top:18px;}
+  .scheme-card{
+    background:#fff;border:1px solid var(--line);border-left:6px solid var(--yellow-deep);
+    border-radius:var(--radius-post);padding:20px;
+  }
+  .scheme-card .top-row{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;}
+  .scheme-card h4{margin:0 0 4px;font-family:'Teko',sans-serif;font-size:26px;color:var(--green-deep);text-transform:none;}
+  .scheme-card .meta{font-size:12px;font-family:'IBM Plex Mono',monospace;color:var(--ink-soft);}
+  .confidence{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;padding:5px 10px;border-radius:6px;
+    background:var(--green);color:#fff;white-space:nowrap;
+  }
+  .scheme-card .why{margin:12px 0;font-size:14.5px;}
+  .scheme-card .benefit{
+    font-size:14px;background:var(--paper);border:1px dashed var(--line);border-radius:8px;
+    padding:10px 12px;margin-bottom:12px;
+  }
+  .scheme-card .actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .btn-small{
+    font-size:13px;padding:8px 14px;border-radius:6px;border:1.5px solid var(--green-deep);
+    background:var(--paper);cursor:pointer;color:var(--green-deep);font-weight:600;
+  }
+  .btn-small:hover{background:var(--green-deep);color:#fff;}
+  .btn-small.audio{border-color:var(--sky);color:var(--sky);}
+  .btn-small.audio:hover{background:var(--sky);color:#fff;}
+
+  .draft-box{
+    margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:8px;
+    padding:14px 16px;font-family:'IBM Plex Mono',monospace;font-size:13px;white-space:pre-wrap;
+    max-height:340px;overflow-y:auto;
+  }
+
+  /* rejection panel */
+  .notice-samples{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .sample-tag{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;background:var(--paper-dim);
+    border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer;
+  }
+  .sample-tag:hover{background:var(--yellow);}
+
+  .explain-result{margin-top:18px;display:flex;flex-direction:column;gap:16px;}
+  .explain-block{border-radius:var(--radius-post);padding:18px;}
+  .explain-block.reason{background:#FBEFE0;border-left:6px solid var(--yellow-deep);}
+  .explain-block.reason h4{margin:0 0 8px;color:var(--yellow-deep);font-family:'Teko',sans-serif;font-size:22px;}
+  .explain-block.appeal{background:#EAF1EC;border-left:6px solid var(--green);}
+  .explain-block.appeal h4{margin:0 0 8px;color:var(--green-deep);font-family:'Teko',sans-serif;font-size:22px;}
+
+  footer{
+    background:var(--green-deep);color:var(--paper-dim);padding:34px 0;margin-top:40px;
+    border-top:4px solid var(--yellow);
+  }
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px;}
+  footer a{text-decoration:underline;}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  @media (prefers-reduced-motion: reduce){
+    .mic-btn.listening{animation:none;}
+    .spinner{animation:none;border-top-color:var(--line);}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div>
+      <div class="wordmark">Adhikar<span>Setu</span></div>
+      <div class="tagline">अधिकार तक आवाज़ का पुल · Voice bridge to your entitlements</div>
+    </div>
+    <div class="lang-pill">
+      🌐
+      <select id="voiceLang" aria-label="Voice language">
+        <option value="hi-IN">हिंदी (Hindi)</option>
+        <option value="en-IN">English</option>
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="ta-IN">தமிழ் (Tamil)</option>
+        <option value="mr-IN">मराठी (Marathi)</option>
+        <option value="bn-IN">বাংলা (Bengali)</option>
+        <option value="gu-IN">ગુજરાતી (Gujarati)</option>
+        <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">3,000+ schemes · one voice · zero forms</div>
+        <h1>Speak your<br>situation.<br>Know your<br>rights.</h1>
+        <p class="lead">Tell AdhikarSetu what's going on in your own language — out loud or typed. It finds every government scheme you actually qualify for, drafts your application, and if you've been rejected, explains why and writes your appeal.</p>
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="goTo('eligibility')">🎙️ Find my schemes</button>
+          <button class="btn btn-secondary" onclick="goTo('rejection')">📄 Explain my rejection</button>
+        </div>
+      </div>
+      <div class="bridge-box">
+        <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a bridge connecting a citizen to a government scheme document">
+          <rect x="0" y="0" width="480" height="280" fill="none"/>
+          <!-- deck -->
+          <rect x="30" y="185" width="420" height="14" rx="3" fill="#0B5D3B"/>
+          <rect x="30" y="199" width="420" height="6" fill="#083F28"/>
+          <!-- towers -->
+          <rect x="80" y="70" width="16" height="130" fill="#083F28"/>
+          <rect x="384" y="70" width="16" height="130" fill="#083F28"/>
+          <!-- cables -->
+          <path d="M88 78 Q240 40 392 78" stroke="#F0A202" stroke-width="5" fill="none"/>
+          <path d="M88 78 L 130 185 M 150 185 Q 88 78 88 78" stroke="#F0A202" stroke-width="2.5" fill="none" opacity="0.7"/>
+          <g stroke="#F0A202" stroke-width="2.5" opacity="0.8">
+            <line x1="88" y1="78" x2="140" y2="185"/>
+            <line x1="88" y1="78" x2="190" y2="185"/>
+            <line x1="88" y1="78" x2="240" y2="185"/>
+            <line x1="392" y1="78" x2="340" y2="185"/>
+            <line x1="392" y1="78" x2="290" y2="185"/>
+            <line x1="392" y1="78" x2="240" y2="185"/>
+          </g>
+          <!-- left milestone: citizen -->
+          <g>
+            <rect x="14" y="205" width="120" height="60" rx="8" fill="#B5502E"/>
+            <text x="74" y="230" text-anchor="middle" fill="#F7F3EA" font-family="Teko" font-size="20" font-weight="600">CITIZEN</text>
+            <text x="74" y="250" text-anchor="middle" fill="#F7F3EA" font-family="IBM Plex Mono" font-size="10">SPEAKS SITUATION</text>
+          </g>
+          <!-- right milestone: scheme -->
+          <g>
+            <rect x="346" y="205" width="120" height="60" rx="8" fill="#3E7CB1"/>
+            <text x="406" y="230" text-anchor="middle" fill="#F7F3EA" font-family="Teko" font-size="20" font-weight="600">SCHEME</text>
+            <text x="406" y="250" text-anchor="middle" fill="#F7F3EA" font-family="IBM Plex Mono" font-size="10">DRAFT + BENEFIT</text>
+          </g>
+          <!-- flag on top -->
+          <circle cx="88" cy="70" r="5" fill="#F0A202"/>
+          <circle cx="392" cy="70" r="5" fill="#F0A202"/>
+        </svg>
+        <div class="bridge-caption">SETU — the bridge your case crosses, start to finish</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="post-nav">
+    <div class="post active" id="postElig" onclick="goTo('eligibility')">
+      <div class="num">MILE 01</div>
+      <h3>Find My Schemes</h3>
+      <p>Describe your situation. Get a ranked, plain-language list of schemes you qualify for — with a ready-to-edit application draft.</p>
+    </div>
+    <div class="post" id="postReject" onclick="goTo('rejection')">
+      <div class="num">MILE 02</div>
+      <h3>Explain My Rejection</h3>
+      <p>Paste or read aloud a confusing notice. Get a plain-language reason and an appeal letter drafted for you.</p>
+    </div>
+  </div>
+
+  <!-- ================= ELIGIBILITY PANEL ================= -->
+  <section class="panel" id="eligibility">
+    <div class="panel-head">
+      <div class="eyebrow">Step 1 of 3 — describe your situation</div>
+      <h2>What's going on with you right now?</h2>
+      <p>Tap the mic and speak in your own language, or type below — mention your state, age, occupation, income, family situation, or anything relevant. AdhikarSetu will pull out the facts and match them against real scheme rules.</p>
+    </div>
+
+    <div class="input-shell">
+      <textarea id="citizenInput" placeholder="e.g. Main Bihar ka rehne wala hoon, chhota kisan hoon, 2 acre zameen hai, saalana income 80,000 rupaye hai..."></textarea>
+      <div class="input-controls">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button class="mic-btn" id="micBtn" onclick="toggleListen('citizenInput')" aria-label="Speak your situation">🎙️</button>
+          <span class="hint" id="micHint">Tap to speak (Chrome/Edge) — or just type</span>
+        </div>
+        <button class="btn btn-primary" onclick="runEligibility()">Find matching schemes →</button>
+      </div>
+    </div>
+
+    <div id="eligStatus"></div>
+    <div id="factsBox"></div>
+    <div id="schemeResults" class="scheme-list"></div>
+  </section>
+
+  <!-- ================= REJECTION PANEL ================= -->
+  <section class="panel" id="rejection">
+    <div class="panel-head">
+      <div class="eyebrow">Step 1 of 2 — share the notice</div>
+      <h2>Read out or paste the rejection notice</h2>
+      <p>Government rejection letters are often dense and bureaucratic. Paste the text below, or try one of the sample notices — AdhikarSetu explains the real reason in plain language and drafts an appeal you can edit and submit.</p>
+    </div>
+
+    <div class="input-shell">
+      <textarea id="noticeInput" placeholder="Paste or read aloud the rejection notice / government letter text here..."></textarea>
+      <div class="input-controls">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <button class="mic-btn" id="micBtnNotice" onclick="toggleListen('noticeInput')" aria-label="Read notice aloud">🎙️</button>
+          <span class="hint">Tap to speak, or paste text</span>
+        </div>
+        <button class="btn btn-primary" onclick="runRejection()">Explain this notice →</button>
+      </div>
+      <div class="notice-samples" id="sampleTags"></div>
+    </div>
+
+    <div id="rejectStatus"></div>
+    <div id="explainResult" class="explain-result"></div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>AdhikarSetu — hackathon prototype. Scheme data is illustrative and should be cross-checked at <a href="https://www.myscheme.gov.in" target="_blank">myscheme.gov.in</a> before real use.</div>
+    <div>IDEA2IMPACT ONLINE HACKATHON 2026</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   SCHEME DATASET (compact, mirrors schemes_dataset.csv)
+   ============================================================ */
+const SCHEMES = [
+{id:"CS001",name:"PM-KISAN",category:"Agriculture",rule:"Landholding farmer family, no income-tax payer/govt employee, any state",benefit:"Rs.6,000/year in 3 installments",documents:"Aadhaar, land records, bank account",mode:"pmkisan.gov.in / CSC"},
+{id:"CS002",name:"Ayushman Bharat PM-JAY",category:"Health",rule:"SECC-2011 deprivation-listed family OR any senior citizen 70+, any state",benefit:"Rs.5,00,000/year cashless hospitalisation (+Rs.10L top-up for 70+)",documents:"Aadhaar, ration/family ID",mode:"CSC / empanelled hospital"},
+{id:"CS003",name:"PMAY-Gramin (rural housing)",category:"Housing",rule:"Rural household, no pucca house, not owning 4-wheeler, not a govt employee",benefit:"Rs.1,20,000-1,30,000 construction assistance",documents:"Aadhaar, job card, bank account",mode:"Gram Panchayat / Awaas+ survey"},
+{id:"CS004",name:"PMAY-Urban 2.0",category:"Housing",rule:"Urban household with no pucca house anywhere in India, income up to Rs.9 lakh/year (EWS/LIG/MIG)",benefit:"Up to Rs.2.5 lakh assistance / interest subsidy",documents:"Aadhaar, income certificate",mode:"pmay-urban.gov.in / ULB"},
+{id:"CS005",name:"Old Age Pension (IGNOAPS)",category:"Pension",rule:"Age 60+, BPL household",benefit:"Rs.200-1000/month pension",documents:"Aadhaar, age proof, BPL card",mode:"Block/Tehsil office"},
+{id:"CS006",name:"Widow Pension (IGNWPS)",category:"Pension",rule:"Widow, age 40-79, BPL household",benefit:"Rs.300+/month pension",documents:"Aadhaar, death certificate of husband, BPL card",mode:"Block/Tehsil office"},
+{id:"CS007",name:"Disability Pension (IGNDPS)",category:"Pension",rule:"Age 18-79, 80%+ disability, BPL household",benefit:"Rs.300+/month pension",documents:"Aadhaar, UDID disability certificate, BPL card",mode:"Block/Tehsil office"},
+{id:"CS008",name:"PM Ujjwala Yojana",category:"Household welfare",rule:"Woman, BPL/SECC-listed household, no existing LPG connection",benefit:"Free deposit-free LPG connection",documents:"Aadhaar, BPL/SECC proof, bank account",mode:"LPG distributor"},
+{id:"CS009",name:"Atal Pension Yojana",category:"Pension",rule:"Age 18-40, not an income-tax payer, has a bank account",benefit:"Rs.1,000-5,000/month pension after 60",documents:"Aadhaar, bank account",mode:"Bank/post office"},
+{id:"CS010",name:"PM Jan Dhan Yojana",category:"Financial inclusion",rule:"Any citizen without a bank account",benefit:"Zero-balance account + Rs.2L accident cover + overdraft",documents:"Aadhaar or valid ID",mode:"Any bank branch"},
+{id:"CS011",name:"PM Fasal Bima Yojana",category:"Agriculture",rule:"Farmer (owner/tenant) growing notified crops",benefit:"Crop insurance at 1.5-5% premium, rest subsidised",documents:"Aadhaar, land/tenancy proof, bank account",mode:"Bank / CSC / pmfby.gov.in"},
+{id:"CS012",name:"e-Shram Card",category:"Unorganised worker welfare",rule:"Unorganised sector worker, age 16-59, not EPFO/ESIC member, not income-tax payer",benefit:"Rs.2,00,000 accident insurance + access to linked schemes",documents:"Aadhaar, bank account",mode:"eshram.gov.in / CSC"},
+{id:"CS013",name:"PM Matru Vandana Yojana",category:"Maternity benefit",rule:"Pregnant/lactating woman, first living child, not a govt employee on paid leave",benefit:"Rs.5,000-6,000 cash incentive",documents:"Aadhaar, MCP card, bank account",mode:"Anganwadi Centre"},
+{id:"CS014",name:"Sukanya Samriddhi Yojana",category:"Girl child savings",rule:"Girl child aged 0-10",benefit:"High-interest govt-backed savings, matures in 21 years",documents:"Girl's birth certificate, guardian ID",mode:"Post office / bank"},
+{id:"ST015",name:"Pre-Matric Scholarship (SC)",category:"Education",rule:"SC student, class 9-10, family income up to Rs.2.5 lakh/year",benefit:"Fee reimbursement + Rs.150-225/month maintenance",documents:"Caste certificate, income certificate, Aadhaar",mode:"scholarships.gov.in"},
+{id:"ST016",name:"Post-Matric Scholarship (ST)",category:"Education",rule:"ST student, class 11+, family income up to Rs.2.5 lakh/year",benefit:"Full fee reimbursement + monthly maintenance",documents:"Tribe certificate, income certificate, Aadhaar",mode:"scholarships.gov.in"},
+{id:"ST017",name:"National Means-cum-Merit Scholarship",category:"Education",rule:"Class 9 entrant, govt/govt-aided school, family income up to Rs.3.5 lakh/year, min 55% (50% SC/ST) in class 7",benefit:"Rs.12,000/year (classes 9-12)",documents:"Income certificate, Aadhaar, school records",mode:"State NMMS exam + scholarships.gov.in"},
+{id:"CS018",name:"PM Kaushal Vikas Yojana",category:"Skill development",rule:"Age 15-45, unemployed or seeking upskilling",benefit:"Free skill training + certification + placement help",documents:"Aadhaar, education certificates",mode:"PMKVY training centre"},
+{id:"CS019",name:"Stand-Up India",category:"Entrepreneurship",rule:"SC/ST person or woman, first-time (greenfield) enterprise",benefit:"Rs.10 lakh-1 crore bank loan",documents:"Aadhaar, caste certificate if applicable, business plan",mode:"Bank branch / standupmitra.in"},
+{id:"CS020",name:"PM Mudra Yojana",category:"Entrepreneurship",rule:"Non-corporate micro/small business owner or self-employed individual",benefit:"Rs.50,000-20 lakh collateral-free loan",documents:"Aadhaar, business proof",mode:"Bank/NBFC/MFI"},
+{id:"CS021",name:"PM Vaya Vandana Yojana",category:"Senior citizen pension",rule:"Age 60+, willing to make lump-sum investment",benefit:"~7.4%/year assured pension",documents:"Aadhaar, age proof, bank account",mode:"LIC branch"},
+{id:"CS022",name:"PM Shram Yogi Maandhan",category:"Unorganised worker pension",rule:"Age 18-40, unorganised sector, monthly income up to Rs.15,000, not in EPFO/ESIC/NPS",benefit:"Rs.3,000/month pension after 60",documents:"Aadhaar, bank account",mode:"CSC / maandhan.in"},
+{id:"CS023",name:"One Stop Centre (Sakhi)",category:"Women's safety",rule:"Woman affected by any form of violence",benefit:"Free medical/legal/police/counselling support + shelter",documents:"None required for emergency access",mode:"Walk-in / Women Helpline 181"},
+{id:"CS024",name:"PM SVANidhi",category:"Urban livelihood",rule:"Urban street vendor, with or without vending certificate",benefit:"Rs.10,000 to Rs.50,000 escalating working-capital loan",documents:"Aadhaar, vending certificate/recommendation letter",mode:"Urban Local Body / pmsvanidhi.mohua.gov.in"},
+{id:"CS025",name:"NHFDC Loan Scheme",category:"Disability self-employment",rule:"Person with 40%+ disability seeking self-employment",benefit:"Up to Rs.25 lakh concessional loan (4-8% interest)",documents:"UDID disability certificate, Aadhaar, project report",mode:"State Channelizing Agency"},
+{id:"CS026",name:"Beti Bachao Beti Padhao",category:"Girl child welfare",rule:"Families with girl children, esp. in low child-sex-ratio districts",benefit:"Awareness + convergence with SSY/scholarships (no direct cash)",documents:"Birth certificate",mode:"District Programme Officer / Anganwadi"}
+];
+
+const SAMPLE_NOTICES = [
+{label:"PM-KISAN — land record",text:"Applicant reference no. BR-PMK-2026-441209: Your application under PM-KISAN has been REJECTED at the Revenue Officer verification stage. Reason code: LR-04 (Land record not seeded / Aadhaar-Land linkage mismatch). Applicant is advised to visit the concerned Tehsil office with original land ownership documents (Khatauni/Khasra) for re-verification."},
+{label:"Ayushman Bharat — not found",text:"Beneficiary Search Result: NOT FOUND in SECC-2011 / PMJAY beneficiary database for the entered Aadhaar/Ration Card combination. Card generation request UP-PMJAY-889213 stands CLOSED. Applicant may approach the nearest Common Service Centre (CSC) or Ayushman Mitra at the district hospital for manual grievance registration."},
+{label:"Scholarship — paperwork",text:"NSP Application ID 2026CG0079231: Application status - REJECTED by Institute Verification Officer. Remarks: Income certificate submitted is dated prior to current financial year and does not conform to Annexure-II format prescribed under scheme guidelines. Bonafide certificate also missing signature of competent authority."},
+{label:"PMAY-G — vehicle exclusion",text:"Gram Sabha Notice: The name of the applicant has been EXCLUDED from the PMAY-G permanent waitlist 2026-27 under exclusion criterion E-3 (household possesses a three/four-wheeler motorized vehicle as per socio-economic survey record). Objections may be raised in writing to the Gram Panchayat Secretary within 15 days."}
+];
+
+/* ============================================================
+   NAV / UTIL
+   ============================================================ */
+function goTo(id){
+  document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
+  document.getElementById('postElig').classList.toggle('active', id==='eligibility');
+  document.getElementById('postReject').classList.toggle('active', id==='rejection');
+}
+
+function renderSampleTags(){
+  const box = document.getElementById('sampleTags');
+  box.innerHTML = SAMPLE_NOTICES.map((s,i)=>`<span class="sample-tag" onclick="useSample(${i})">${s.label}</span>`).join('');
+}
+function useSample(i){
+  document.getElementById('noticeInput').value = SAMPLE_NOTICES[i].text;
+}
+renderSampleTags();
+
+function statusHTML(msg){
+  return `<div class="status-line"><span class="spinner"></span>${msg}</div>`;
+}
+
+/* ============================================================
+   CLAUDE API CALL HELPER
+   ============================================================ */
+async function callClaude(systemPrompt, userPrompt){
+  const response = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      model: "claude-sonnet-4-6",
+      max_tokens: 1000,
+      system: systemPrompt,
+      messages: [{ role: "user", content: userPrompt }]
+    })
+  });
+  const data = await response.json();
+  const text = (data.content || []).map(b => b.text || "").join("\n");
+  return text;
+}
+
+function extractJSON(text){
+  const cleaned = text.replace(/```json/g,'').replace(/```/g,'').trim();
+  const start = cleaned.indexOf('{') === -1 ? cleaned.indexOf('[') : Math.min(...[cleaned.indexOf('{'), cleaned.indexOf('[')].filter(x=>x>=0));
+  try{
+    return JSON.parse(cleaned);
+  }catch(e){
+    // try to find first {...} or [...] block
+    const objMatch = cleaned.match(/\{[\s\S]*\}/);
+    const arrMatch = cleaned.match(/\[[\s\S]*\]/);
+    try{ if(objMatch) return JSON.parse(objMatch[0]); }catch(e2){}
+    try{ if(arrMatch) return JSON.parse(arrMatch[0]); }catch(e3){}
+    throw e;
+  }
+}
+
+/* ============================================================
+   VOICE INPUT (Web Speech API) — Chrome/Edge only
+   ============================================================ */
+let recognition = null;
+let activeTargetId = null;
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if(SpeechRec){
+  recognition = new SpeechRec();
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.onresult = (e)=>{
+    const transcript = e.results[0][0].transcript;
+    if(activeTargetId){
+      const el = document.getElementById(activeTargetId);
+      el.value = (el.value ? el.value + ' ' : '') + transcript;
+    }
+  };
+  recognition.onend = ()=>{
+    document.querySelectorAll('.mic-btn').forEach(b=>b.classList.remove('listening'));
+  };
+  recognition.onerror = ()=>{
+    document.querySelectorAll('.mic-btn').forEach(b=>b.classList.remove('listening'));
+  };
+} else {
+  document.getElementById('micHint').textContent = 'Voice input needs Chrome or Edge — please type instead';
+}
+
+function toggleListen(targetId){
+  if(!recognition){ return; }
+  activeTargetId = targetId;
+  recognition.lang = document.getElementById('voiceLang').value;
+  const btn = targetId === 'citizenInput' ? document.getElementById('micBtn') : document.getElementById('micBtnNotice');
+  if(btn.classList.contains('listening')){
+    recognition.stop();
+    btn.classList.remove('listening');
+  } else {
+    document.querySelectorAll('.mic-btn').forEach(b=>b.classList.remove('listening'));
+    btn.classList.add('listening');
+    recognition.start();
+  }
+}
+
+function speak(text, lang){
+  if(!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang || document.getElementById('voiceLang').value || 'en-IN';
+  utter.rate = 0.95;
+  window.speechSynthesis.speak(utter);
+}
+
+/* ============================================================
+   FLOW 1 — ELIGIBILITY REASONING & AUTO-DRAFT
+   ============================================================ */
+async function runEligibility(){
+  const input = document.getElementById('citizenInput').value.trim();
+  const statusBox = document.getElementById('eligStatus');
+  const factsBox = document.getElementById('factsBox');
+  const resultsBox = document.getElementById('schemeResults');
+  factsBox.innerHTML = ''; resultsBox.innerHTML = '';
+
+  if(!input){ statusBox.innerHTML = '<div class="status-line">Please describe your situation first, or use the mic.</div>'; return; }
+
+  statusBox.innerHTML = statusHTML('Reading your situation and pulling out the key facts...');
+
+  try{
+    const factsSystem = "You extract structured facts from a citizen's free-form description of their life situation, for matching against Indian government welfare schemes. Respond with ONLY a compact JSON object, no prose, no markdown fences. Fields to include if mentioned (omit if unknown, use null): state, age, gender, occupation, social_category (SC/ST/OBC/EWS/GEN), annual_income_inr, land_holding_acres, household_type (rural/urban), marital_status, disability_percentage, class_grade, other_notes.";
+    const factsText = await callClaude(factsSystem, input);
+    const facts = extractJSON(factsText);
+
+    factsBox.innerHTML = '<div class="card"><b style="font-family:Teko;font-size:20px;color:var(--green-deep);">WHAT WE HEARD</b><div class="chip-row">' +
+      Object.entries(facts).filter(([k,v])=>v!==null && v!=='' && v!==undefined).map(([k,v])=>`<span class="chip"><b>${k}:</b> ${v}</span>`).join('') +
+      '</div></div>';
+
+    statusBox.innerHTML = statusHTML('Checking your facts against 26 real scheme rulesets...');
+
+    const schemesCompact = SCHEMES.map(s=>`${s.id} | ${s.name} | ${s.category} | RULE: ${s.rule} | BENEFIT: ${s.benefit}`).join('\n');
+    const matchSystem = "You are an eligibility reasoning engine for Indian government welfare schemes. Given a citizen's extracted facts and a list of schemes with their eligibility rules, determine which schemes the citizen most plausibly qualifies for, handling overlapping and conditional criteria (not just literal field matches). Respond with ONLY a JSON array, no prose, no markdown fences, each item: {\"scheme_id\":\"...\",\"confidence\":\"High/Medium/Low\",\"why\":\"one plain-language sentence, in simple English, explaining why this citizen likely qualifies\"}. Return at most 6 schemes, best matches first. If information is missing, make a reasonable inference but keep confidence Medium/Low accordingly.";
+    const matchUser = `CITIZEN FACTS:\n${JSON.stringify(facts)}\n\nSCHEMES:\n${schemesCompact}`;
+    const matchText = await callClaude(matchSystem, matchUser);
+    const matches = extractJSON(matchText);
+
+    statusBox.innerHTML = '';
+    if(!Array.isArray(matches) || matches.length===0){
+      resultsBox.innerHTML = '<div class="card">No confident matches found. Try adding more detail — your state, income, occupation, or family situation.</div>';
+      return;
+    }
+
+    resultsBox.innerHTML = matches.map(m=>{
+      const scheme = SCHEMES.find(s=>s.id===m.scheme_id);
+      if(!scheme) return '';
+      return `
+      <div class="scheme-card" data-scheme-id="${scheme.id}">
+        <div class="top-row">
+          <div>
+            <h4>${scheme.name}</h4>
+            <div class="meta">${scheme.category} · ${scheme.mode}</div>
+          </div>
+          <div class="confidence">${m.confidence || 'Medium'} match</div>
+        </div>
+        <div class="why">${m.why}</div>
+        <div class="benefit"><b>Benefit:</b> ${scheme.benefit}<br><b>Documents needed:</b> ${scheme.documents}</div>
+        <div class="actions">
+          <button class="btn-small audio" onclick="speak('${(m.why+'. Benefit: '+scheme.benefit).replace(/'/g,"\\'")}')">🔊 Hear this</button>
+          <button class="btn-small" onclick="draftApplication('${scheme.id}', this)">📝 Draft my application</button>
+        </div>
+        <div class="draft-output"></div>
+      </div>`;
+    }).join('');
+
+    // stash facts for drafting
+    window.__lastFacts = facts;
+
+  }catch(err){
+    statusBox.innerHTML = `<div class="status-line" style="color:var(--rust)">Something went wrong reading the results. Please try again. (${err.message||err})</div>`;
+  }
+}
+
+async function draftApplication(schemeId, btnEl){
+  const scheme = SCHEMES.find(s=>s.id===schemeId);
+  const card = btnEl.closest('.scheme-card');
+  const outBox = card.querySelector('.draft-output');
+  outBox.innerHTML = statusHTML('Drafting your application...');
+  try{
+    const system = "You draft a plain-language, ready-to-submit government scheme application cover note for an Indian citizen, based on the scheme and the facts they've provided. Keep it under 180 words, first person, simple sentences, and note which documents to attach at the end. No markdown, plain text only.";
+    const user = `SCHEME: ${scheme.name}\nRULE: ${scheme.rule}\nBENEFIT: ${scheme.benefit}\nDOCUMENTS REQUIRED: ${scheme.documents}\nAPPLICATION MODE: ${scheme.mode}\n\nCITIZEN FACTS: ${JSON.stringify(window.__lastFacts || {})}`;
+    const draft = await callClaude(system, user);
+    outBox.innerHTML = `<div class="draft-box">${draft}</div>`;
+  }catch(err){
+    outBox.innerHTML = `<div class="status-line" style="color:var(--rust)">Could not generate the draft. Please try again.</div>`;
+  }
+}
+
+/* ============================================================
+   FLOW 2 — REJECTION & NOTICE EXPLAINER
+   ============================================================ */
+async function runRejection(){
+  const notice = document.getElementById('noticeInput').value.trim();
+  const statusBox = document.getElementById('rejectStatus');
+  const resultBox = document.getElementById('explainResult');
+  resultBox.innerHTML = '';
+
+  if(!notice){ statusBox.innerHTML = '<div class="status-line">Please paste or speak the notice text first.</div>'; return; }
+
+  statusBox.innerHTML = statusHTML('Reading the notice and working out what it actually means...');
+
+  try{
+    const system = "You explain confusing Indian government rejection notices / letters to citizens in simple, plain language, and then draft a polite formal appeal or grievance letter. Respond with ONLY a JSON object, no prose, no markdown fences: {\"plain_reason\":\"2-3 simple sentences explaining why this was likely rejected, in everyday language\",\"next_step\":\"1-2 sentences on the concrete next action to take\",\"appeal_letter\":\"a complete, polite, formal appeal/grievance letter draft, under 200 words, with placeholders like [Your Name] and [Date] where personal details are needed\"}";
+    const text = await callClaude(system, notice);
+    const result = extractJSON(text);
+
+    statusBox.innerHTML = '';
+    resultBox.innerHTML = `
+      <div class="explain-block reason">
+        <h4>Why this likely happened</h4>
+        <p>${result.plain_reason}</p>
+        <p><b>What to do next:</b> ${result.next_step}</p>
+        <button class="btn-small audio" onclick="speak('${(result.plain_reason+' '+result.next_step).replace(/'/g,"\\'")}')">🔊 Hear this explained</button>
+      </div>
+      <div class="explain-block appeal">
+        <h4>Draft appeal letter</h4>
+        <div class="draft-box">${result.appeal_letter}</div>
+        <button class="btn-small" onclick="navigator.clipboard.writeText(this.parentElement.querySelector('.draft-box').innerText)">📋 Copy letter</button>
+      </div>
+    `;
+  }catch(err){
+    statusBox.innerHTML = `<div class="status-line" style="color:var(--rust)">Something went wrong explaining this notice. Please try again. (${err.message||err})</div>`;
+  }
+}
+</script>
+</body>
+</html>

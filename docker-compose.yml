@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  database:
+    image: mongo:latest
+    container_name: adhikarsetu_db
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - app-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: adhikarsetu_server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://database:27017/adhikarsetu
+      - JWT_ACCESS_SECRET=docker_compose_super_secret_access_secret_123456789
+      - JWT_REFRESH_SECRET=docker_compose_super_secret_refresh_secret_123456789
+      - JWT_ACCESS_EXPIRY=15m
+      - JWT_REFRESH_EXPIRY=7d
+      - GUEST_JWT_EXPIRY=24h
+      - ANTHROPIC_API_KEY=mock_api_key_or_replace_with_real_for_ai_flows
+      - CORS_ORIGIN=http://localhost:8080
+    depends_on:
+      - database
+    networks:
+      - app-network
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+      args:
+        - VITE_API_URL=http://localhost:5000/api
+    container_name: adhikarsetu_client
+    ports:
+      - "8080:80"
+    depends_on:
+      - server
+    networks:
+      - app-network
+
+volumes:
+  mongo_data:
+
+networks:
+  app-network:
+    driver: bridge

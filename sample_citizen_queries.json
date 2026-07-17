@@ -1,0 +1,152 @@
+[
+  {
+    "query_id": "Q001",
+    "input_language": "Hindi (spoken)",
+    "raw_query_native": "Sir, main Bihar ka rehne wala hoon, chhota kisan hoon, mere paas 2 acre zameen hai, saalana income lagbhag 80,000 rupaye hai. Kya mujhe koi sarkari yojana mil sakti hai?",
+    "translated_query_en": "Sir, I live in Bihar, I am a small farmer, I have 2 acres of land, my annual income is around Rs.80,000. Can I get any government scheme?",
+    "expected_extracted_facts": {
+      "state": "Bihar",
+      "occupation": "Farmer",
+      "land_holding_acres": 2,
+      "annual_income_inr": 80000,
+      "social_category": null,
+      "age": null,
+      "gender": null,
+      "household_type": "rural"
+    },
+    "expected_matching_scheme_ids": ["CS001", "CS011", "CS009", "CS010"]
+  },
+  {
+    "query_id": "Q002",
+    "input_language": "Telugu (spoken)",
+    "raw_query_native": "Nenu 68 years old widow ni, naaku pillalu ledu, naa income em ledu, nenu oka gudisenu lo untanu, naaku emi help vastundi?",
+    "translated_query_en": "I am a 68-year-old widow, I have no children, I have no income, I live in a hut, what help can I get?",
+    "expected_extracted_facts": {
+      "state": "Andhra Pradesh",
+      "occupation": null,
+      "age": 68,
+      "gender": "Female",
+      "marital_status": "Widow",
+      "annual_income_inr": 0,
+      "housing_status": "kutcha/hut",
+      "household_type": "rural"
+    },
+    "expected_matching_scheme_ids": ["CS005", "CS006", "CS002", "CS003"]
+  },
+  {
+    "query_id": "Q003",
+    "input_language": "English (typed)",
+    "raw_query_native": "I am a Scheduled Caste student in class 10, my father's annual income is 1.8 lakh rupees, I live in Uttar Pradesh. What scholarships can I apply for?",
+    "translated_query_en": "I am a Scheduled Caste student in class 10, my father's annual income is 1.8 lakh rupees, I live in Uttar Pradesh. What scholarships can I apply for?",
+    "expected_extracted_facts": {
+      "state": "Uttar Pradesh",
+      "occupation": "Student",
+      "class_grade": 10,
+      "social_category": "SC",
+      "family_annual_income_inr": 180000,
+      "age": null,
+      "gender": null
+    },
+    "expected_matching_scheme_ids": ["ST015"]
+  },
+  {
+    "query_id": "Q004",
+    "input_language": "Marathi (spoken)",
+    "raw_query_native": "Mi ek gig worker aahe, Zomato madhe delivery karto Mumbai madhe, mala koni EPF nahi, mala kahi scheme milel ka?",
+    "translated_query_en": "I am a gig worker, I do delivery for Zomato in Mumbai, I don't have any EPF, can I get any scheme?",
+    "expected_extracted_facts": {
+      "state": "Maharashtra",
+      "occupation": "Gig worker / delivery worker",
+      "epfo_covered": false,
+      "annual_income_inr": null,
+      "age": null,
+      "household_type": "urban"
+    },
+    "expected_matching_scheme_ids": ["CS012", "CS022", "CS010"]
+  },
+  {
+    "query_id": "Q005",
+    "input_language": "Hindi (spoken)",
+    "raw_query_native": "Mera pehla bachcha hone wala hai, main gaon mein rehti hoon, mera pati mazdoor hai, hume koi paisa milega kya bachche ke liye?",
+    "translated_query_en": "This is my first pregnancy, I live in a village, my husband is a daily wage labourer, will we get any money for the child?",
+    "expected_extracted_facts": {
+      "state": null,
+      "occupation_spouse": "Daily wage labourer",
+      "pregnancy_status": "pregnant, first child",
+      "household_type": "rural",
+      "annual_income_inr": null,
+      "gender": "Female"
+    },
+    "expected_matching_scheme_ids": ["CS013"]
+  },
+  {
+    "query_id": "Q006",
+    "input_language": "English (typed)",
+    "raw_query_native": "I am 45 years old, I have 60% locomotor disability, I want to start a small tailoring shop, I live in Odisha, is there a loan for me?",
+    "translated_query_en": "I am 45 years old, I have 60% locomotor disability, I want to start a small tailoring shop, I live in Odisha, is there a loan for me?",
+    "expected_extracted_facts": {
+      "state": "Odisha",
+      "age": 45,
+      "disability_percentage": 60,
+      "intent": "self-employment / small business",
+      "annual_income_inr": null
+    },
+    "expected_matching_scheme_ids": ["CS025", "CS020"]
+  },
+  {
+    "query_id": "Q007",
+    "input_language": "Bengali (spoken)",
+    "raw_query_native": "Amar meye 8 bochor boyosh, ami tar jonyo kono sonchoy scheme khujchi jekhane sarkar bhalo interest dey.",
+    "translated_query_en": "My daughter is 8 years old, I am looking for a savings scheme for her where the government gives good interest.",
+    "expected_extracted_facts": {
+      "state": "West Bengal",
+      "dependent_age": 8,
+      "dependent_gender": "Female",
+      "intent": "savings for girl child",
+      "annual_income_inr": null
+    },
+    "expected_matching_scheme_ids": ["CS014", "CS026"]
+  },
+  {
+    "query_id": "Q008",
+    "input_language": "Hindi (spoken)",
+    "raw_query_native": "Main sadak par thela laga kar sabzi bechta hoon Delhi mein, mujhe dukan badhane ke liye paisa chahiye, koi loan bina zamanat ke milega?",
+    "translated_query_en": "I sell vegetables from a cart on the street in Delhi, I need money to grow my business, can I get a loan without collateral?",
+    "expected_extracted_facts": {
+      "state": "Delhi",
+      "occupation": "Street vendor",
+      "household_type": "urban",
+      "intent": "collateral-free business loan",
+      "annual_income_inr": null
+    },
+    "expected_matching_scheme_ids": ["CS024", "CS020"]
+  },
+  {
+    "query_id": "Q009",
+    "input_language": "English (typed)",
+    "raw_query_native": "I am a Scheduled Tribe woman from Jharkhand, I want to start a poultry farm, I've never taken a business loan before, how much can I get?",
+    "translated_query_en": "I am a Scheduled Tribe woman from Jharkhand, I want to start a poultry farm, I've never taken a business loan before, how much can I get?",
+    "expected_extracted_facts": {
+      "state": "Jharkhand",
+      "gender": "Female",
+      "social_category": "ST",
+      "intent": "greenfield enterprise loan",
+      "prior_loan_history": false
+    },
+    "expected_matching_scheme_ids": ["CS019", "CS020"]
+  },
+  {
+    "query_id": "Q010",
+    "input_language": "Tamil (spoken)",
+    "raw_query_native": "Naan 62 varusham vayasu, en manaiviyum naanum yaarukum velai illa, enga veetla LPG connection kooda kidayaathu, enakku enna udhavi kidaikkum?",
+    "translated_query_en": "I am 62 years old, neither my wife nor I have any job, we don't even have an LPG connection at home, what help can I get?",
+    "expected_extracted_facts": {
+      "state": "Tamil Nadu",
+      "age": 62,
+      "occupation": "unemployed",
+      "household_type": "rural/low-income",
+      "lpg_connection": false
+    },
+    "expected_matching_scheme_ids": ["CS005", "CS021", "CS008", "CS002"]
+  }
+]

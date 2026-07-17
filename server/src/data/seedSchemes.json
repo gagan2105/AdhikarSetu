@@ -1,0 +1,965 @@
+[
+  {
+    "schemeId": "CS001",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Agriculture & Farmer Welfare",
+    "targetGroup": "Landholding farmer families",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Farmer (landholding)"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Income-tax payers",
+        "government employees (except Class IV)",
+        "pensioners with pension >= Rs.10,000/month",
+        "constitutional post holders, MPs, MLAs"
+      ]
+    },
+    "benefitType": "Direct Benefit Transfer (cash)",
+    "benefitAmount": "Rs.6,000 per year in 3 installments of Rs.2,000",
+    "applicationMode": "Online (pmkisan.gov.in), CSC, local revenue/agriculture office",
+    "documentsRequired": [
+      "Aadhaar card",
+      "land records",
+      "bank account (Aadhaar-linked)",
+      "mobile number"
+    ],
+    "officialWebsite": "https://pmkisan.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.319Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS002",
+    "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+    "level": "Central",
+    "state": "All India (except a few non-implementing states)",
+    "ministryDepartment": "Ministry of Health & Family Welfare",
+    "category": "Health Insurance",
+    "targetGroup": "SECC-2011 deprivation-criteria families; all senior citizens 70+",
+    "eligibilityRules": {
+      "minAge": null,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any (11 defined urban occupational categories qualify automatically)"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Existing CGHS/ECHS/Ayushman CAPF beneficiaries (seniors must choose one scheme)"
+      ]
+    },
+    "benefitType": "Cashless hospitalization cover",
+    "benefitAmount": "Rs.5,00,000 per family per year (Rs.10,00,000 additional top-up for seniors 70+)",
+    "applicationMode": "Ayushman card via CSC, empanelled hospital, or pmjay.gov.in / Ayushman App",
+    "documentsRequired": [
+      "Aadhaar card",
+      "ration card/SECC family ID",
+      "mobile number"
+    ],
+    "officialWebsite": "https://pmjay.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.319Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS003",
+    "name": "Pradhan Mantri Awaas Yojana - Gramin (PMAY-G)",
+    "level": "Central",
+    "state": "All India (rural)",
+    "ministryDepartment": "Ministry of Rural Development",
+    "category": "Housing",
+    "targetGroup": "Houseless / kutcha house rural households identified via SECC/Awaas+ survey",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Priority to SC/ST/minorities/disabled/widow-headed households"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Households owning pucca house, motorized vehicle, or with a government-employed member"
+      ]
+    },
+    "benefitType": "Construction subsidy",
+    "benefitAmount": "Rs.1,20,000 (plains) / Rs.1,30,000 (hilly/difficult areas), plus MGNREGA labour convergence",
+    "applicationMode": "Gram Panchayat / Awaas+ survey / pmayg.nic.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "Job card (MGNREGA)",
+      "bank account",
+      "caste certificate (if applicable)"
+    ],
+    "officialWebsite": "https://pmayg.nic.in",
+    "lastVerified": "2026-07-17T04:56:29.319Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS004",
+    "name": "Pradhan Mantri Awas Yojana - Urban 2.0 (PMAY-U)",
+    "level": "Central",
+    "state": "All India (urban/statutory towns)",
+    "ministryDepartment": "Ministry of Housing & Urban Affairs",
+    "category": "Housing",
+    "targetGroup": "EWS/LIG/MIG households without a pucca house anywhere in India",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any (priority to women",
+        "SC/ST",
+        "disabled",
+        "senior citizens)"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": 900000,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Households that already own a pucca house in India"
+      ]
+    },
+    "benefitType": "Interest subsidy / construction assistance / affordable rental housing",
+    "benefitAmount": "Up to Rs.2.5 lakh central assistance depending on vertical (BLC/AHP/ARH/interest subsidy)",
+    "applicationMode": "Online at pmay-urban.gov.in / Urban Local Body",
+    "documentsRequired": [
+      "Aadhaar card",
+      "income certificate",
+      "property non-ownership self-declaration",
+      "bank account"
+    ],
+    "officialWebsite": "https://pmay-urban.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.319Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS005",
+    "name": "National Social Assistance Programme - Old Age Pension (IGNOAPS)",
+    "level": "Central (state-implemented)",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Rural Development",
+    "category": "Social Security / Pension",
+    "targetGroup": "BPL elderly citizens",
+    "eligibilityRules": {
+      "minAge": 60,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any",
+        "BPL households prioritized"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Above-poverty-line households (some states relax this)"
+      ]
+    },
+    "benefitType": "Monthly pension",
+    "benefitAmount": "Rs.200-Rs.1000/month (central share Rs.200-500; states top up, varies by state)",
+    "applicationMode": "Block/Tehsil office, District Social Welfare office, state pension portal",
+    "documentsRequired": [
+      "Aadhaar card",
+      "age proof",
+      "BPL card",
+      "bank account"
+    ],
+    "officialWebsite": "https://nsap.nic.in",
+    "lastVerified": "2026-07-17T04:56:29.319Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS006",
+    "name": "National Social Assistance Programme - Widow Pension (IGNWPS)",
+    "level": "Central (state-implemented)",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Rural Development",
+    "category": "Social Security / Pension",
+    "targetGroup": "Widows from BPL households",
+    "eligibilityRules": {
+      "minAge": 40,
+      "maxAge": 79,
+      "gender": "Female",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Widows already receiving another NSAP pension"
+      ]
+    },
+    "benefitType": "Monthly pension",
+    "benefitAmount": "Rs.300/month central share (states typically add top-up)",
+    "applicationMode": "Block/Tehsil office, District Social Welfare office",
+    "documentsRequired": [
+      "Aadhaar card",
+      "husband's death certificate",
+      "BPL card",
+      "bank account"
+    ],
+    "officialWebsite": "https://nsap.nic.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS007",
+    "name": "National Social Assistance Programme - Disability Pension (IGNDPS)",
+    "level": "Central (state-implemented)",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Rural Development",
+    "category": "Social Security / Disability",
+    "targetGroup": "Persons with severe/multiple disability (80%+) from BPL households",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": 79,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Persons with disability below 80% (state-specific relaxations exist)"
+      ]
+    },
+    "benefitType": "Monthly pension",
+    "benefitAmount": "Rs.300/month central share (states typically add top-up)",
+    "applicationMode": "Block/Tehsil office, District Social Welfare office",
+    "documentsRequired": [
+      "Aadhaar card",
+      "disability certificate (UDID)",
+      "BPL card",
+      "bank account"
+    ],
+    "officialWebsite": "https://nsap.nic.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS008",
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Petroleum & Natural Gas",
+    "category": "Energy / Household Welfare",
+    "targetGroup": "Women from BPL/SECC-listed households without LPG connection",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Female",
+      "socialCategory": [
+        "Priority to SC/ST",
+        "PMAY beneficiaries",
+        "forest dwellers",
+        "tea garden workers"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Households that already have an LPG connection"
+      ]
+    },
+    "benefitType": "Free LPG deposit-free connection + first refill support",
+    "benefitAmount": "Connection cost waived (~Rs.1600 value); subsidized refills",
+    "applicationMode": "Nearest LPG distributor / pmuy.gov.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "BPL/SECC proof",
+      "bank account",
+      "address proof"
+    ],
+    "officialWebsite": "https://pmuy.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS009",
+    "name": "Atal Pension Yojana (APY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Finance / PFRDA",
+    "category": "Pension / Financial Inclusion",
+    "targetGroup": "Unorganized sector workers",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": 40,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Unorganized sector / any Indian citizen with a bank account"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Income-tax payers (effective Oct 2022)"
+      ]
+    },
+    "benefitType": "Guaranteed monthly pension after age 60",
+    "benefitAmount": "Rs.1,000 to Rs.5,000/month pension depending on contribution",
+    "applicationMode": "Any bank/post office branch, net-banking",
+    "documentsRequired": [
+      "Aadhaar card",
+      "bank account",
+      "mobile number"
+    ],
+    "officialWebsite": "https://npscra.nsdl.co.in/scheme-details.php",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS010",
+    "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Finance / Department of Financial Services",
+    "category": "Financial Inclusion",
+    "targetGroup": "Unbanked citizens",
+    "eligibilityRules": {
+      "minAge": 10,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Already existing bank account holders (not needed, not excluded)"
+      ]
+    },
+    "benefitType": "Zero-balance bank account + RuPay card + accident/life insurance + overdraft",
+    "benefitAmount": "Rs.2,00,000 accident insurance, Rs.10,000 overdraft facility, Rs.30,000 life cover (on eligible accounts)",
+    "applicationMode": "Any bank branch / Business Correspondent",
+    "documentsRequired": [
+      "Aadhaar card or any officially valid document",
+      "passport photo"
+    ],
+    "officialWebsite": "https://pmjdy.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS011",
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "level": "Central",
+    "state": "All India (state opt-in)",
+    "ministryDepartment": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Agriculture / Crop Insurance",
+    "targetGroup": "Farmers (loanee and non-loanee) growing notified crops",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Farmer (owner or tenant/sharecropper cultivator)"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Non-notified crops/areas not covered"
+      ]
+    },
+    "benefitType": "Crop insurance premium subsidy",
+    "benefitAmount": "Farmer pays only 1.5-2% (Kharif/Rabi) or 5% (commercial/horticulture) of premium; rest subsidized",
+    "applicationMode": "Bank branch, CSC, pmfby.gov.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "land records/tenancy proof",
+      "bank account",
+      "sowing certificate"
+    ],
+    "officialWebsite": "https://pmfby.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS012",
+    "name": "e-Shram Card (National Database of Unorganised Workers)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Labour & Employment",
+    "category": "Unorganized Worker Welfare",
+    "targetGroup": "Unorganized sector workers (construction, gig, domestic, street vendors, agricultural labour etc.)",
+    "eligibilityRules": {
+      "minAge": 16,
+      "maxAge": 59,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Unorganized sector worker; not an income-tax payer; not an EPFO/ESIC member"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Income-tax payers, EPFO/ESIC members, organized sector employees"
+      ]
+    },
+    "benefitType": "Universal Account Number + accident insurance + gateway to other welfare schemes",
+    "benefitAmount": "Rs.2,00,000 accidental death/disability insurance (PMSBY-linked)",
+    "applicationMode": "eshram.gov.in, CSC, State Seva Kendra",
+    "documentsRequired": [
+      "Aadhaar card",
+      "bank account",
+      "mobile number"
+    ],
+    "officialWebsite": "https://eshram.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS013",
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Women & Child Development",
+    "category": "Women & Child Welfare / Maternity Benefit",
+    "targetGroup": "Pregnant and lactating women (first living child)",
+    "eligibilityRules": {
+      "minAge": 19,
+      "maxAge": null,
+      "gender": "Female",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Government/PSU employees already receiving paid maternity benefit"
+      ]
+    },
+    "benefitType": "Cash incentive (conditional)",
+    "benefitAmount": "Rs.5,000 in installments for 1st child; Rs.6,000 for 2nd child if girl",
+    "applicationMode": "Anganwadi Centre / Health facility / PMMVY portal",
+    "documentsRequired": [
+      "Aadhaar card",
+      "MCP card",
+      "bank account",
+      "marriage/birth certificate"
+    ],
+    "officialWebsite": "https://pmmvy.wcd.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS014",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Finance / Department of Posts",
+    "category": "Girl Child Welfare / Savings",
+    "targetGroup": "Girl child (up to two per family, exceptions for twins)",
+    "eligibilityRules": {
+      "minAge": 0,
+      "maxAge": 10,
+      "gender": "Female",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Account must be opened before the girl turns 10"
+      ]
+    },
+    "benefitType": "Government-backed savings scheme with high interest + tax benefit",
+    "benefitAmount": "Deposit Rs.250-Rs.1,50,000/year; matures after 21 years; interest rate revised quarterly by government",
+    "applicationMode": "Post office or authorized bank branch",
+    "documentsRequired": [
+      "Girl child's birth certificate",
+      "guardian's Aadhaar/ID",
+      "address proof"
+    ],
+    "officialWebsite": "https://www.indiapost.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "ST015",
+    "name": "Pre-Matric Scholarship for SC Students",
+    "level": "Central (state-disbursed)",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Social Justice & Empowerment",
+    "category": "Education / Scholarship",
+    "targetGroup": "Scheduled Caste students studying in classes 9-10",
+    "eligibilityRules": {
+      "minAge": null,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Scheduled Caste (SC)"
+      ],
+      "occupation": [
+        "Student"
+      ],
+      "maxAnnualIncomeINR": 250000,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Family income above Rs.2,50,000/year"
+      ]
+    },
+    "benefitType": "Scholarship (fees + maintenance allowance)",
+    "benefitAmount": "Admission/tuition fee reimbursement + Rs.150-225/month maintenance (day scholar/hosteller)",
+    "applicationMode": "National Scholarship Portal (scholarships.gov.in)",
+    "documentsRequired": [
+      "Caste certificate",
+      "income certificate",
+      "Aadhaar card",
+      "school bonafide certificate",
+      "bank account"
+    ],
+    "officialWebsite": "https://scholarships.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "ST016",
+    "name": "Post-Matric Scholarship for ST Students",
+    "level": "Central (state-disbursed)",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Tribal Affairs",
+    "category": "Education / Scholarship",
+    "targetGroup": "Scheduled Tribe students studying class 11 and above",
+    "eligibilityRules": {
+      "minAge": null,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Scheduled Tribe (ST)"
+      ],
+      "occupation": [
+        "Student"
+      ],
+      "maxAnnualIncomeINR": 250000,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Family income above Rs.2,50,000/year"
+      ]
+    },
+    "benefitType": "Scholarship (fees + maintenance allowance)",
+    "benefitAmount": "Full tuition/fee reimbursement + monthly maintenance allowance (varies by course/hostel status)",
+    "applicationMode": "National Scholarship Portal (scholarships.gov.in)",
+    "documentsRequired": [
+      "Tribe certificate",
+      "income certificate",
+      "Aadhaar card",
+      "institution bonafide certificate",
+      "bank account"
+    ],
+    "officialWebsite": "https://scholarships.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "ST017",
+    "name": "National Means-cum-Merit Scholarship Scheme (NMMSS)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Education",
+    "category": "Education / Scholarship",
+    "targetGroup": "Meritorious students from economically weaker sections entering class 9",
+    "eligibilityRules": {
+      "minAge": null,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Student (government/govt-aided/local body school",
+        "min. 55% marks in class 7",
+        "or 50% for SC/ST)"
+      ],
+      "maxAnnualIncomeINR": 350000,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Students of private unaided/residential schools",
+        "income above Rs.3,50,000/year"
+      ]
+    },
+    "benefitType": "Scholarship",
+    "benefitAmount": "Rs.12,000 per year (classes 9-12)",
+    "applicationMode": "State-conducted NMMS exam, then National Scholarship Portal",
+    "documentsRequired": [
+      "Income certificate",
+      "Aadhaar card",
+      "school records",
+      "bank account"
+    ],
+    "officialWebsite": "https://scholarships.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS018",
+    "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Skill Development & Entrepreneurship",
+    "category": "Skill Development / Employment",
+    "targetGroup": "Youth (school/college dropouts, unemployed) seeking industry-relevant skills",
+    "eligibilityRules": {
+      "minAge": 15,
+      "maxAge": 45,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Unemployed / seeking upskilling"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": []
+    },
+    "benefitType": "Free skill training + certification + placement assistance",
+    "benefitAmount": "Training free of cost; monetary reward on certification for RPL candidates",
+    "applicationMode": "Nearest PMKVY Training Centre / pmkvyofficial.org",
+    "documentsRequired": [
+      "Aadhaar card",
+      "education certificates",
+      "bank account"
+    ],
+    "officialWebsite": "https://www.pmkvyofficial.org",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS019",
+    "name": "Stand-Up India Scheme",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Finance / Department of Financial Services",
+    "category": "Entrepreneurship / Financial Inclusion",
+    "targetGroup": "SC/ST and women entrepreneurs setting up a greenfield enterprise",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Women, or SC/ST of any gender",
+      "socialCategory": [
+        "SC/ST or Woman"
+      ],
+      "occupation": [
+        "First-time entrepreneur (manufacturing",
+        "services",
+        "trading",
+        "or allied agriculture activity)"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Existing/expansion enterprises (must be a new/greenfield venture)",
+        "default in any bank/NBFC loan"
+      ]
+    },
+    "benefitType": "Bank loan (composite loan)",
+    "benefitAmount": "Rs.10 lakh to Rs.1 crore",
+    "applicationMode": "Scheduled Commercial Bank branch / standupmitra.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "caste certificate (if applicable)",
+      "business plan",
+      "project report",
+      "bank account"
+    ],
+    "officialWebsite": "https://www.standupmitra.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS020",
+    "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Finance / Department of Financial Services",
+    "category": "Entrepreneurship / Micro-finance",
+    "targetGroup": "Non-corporate, non-farm micro and small enterprises",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Micro/small business owner",
+        "trader",
+        "artisan",
+        "or self-employed individual"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Corporate entities",
+        "agricultural activities (covered under other schemes)"
+      ]
+    },
+    "benefitType": "Collateral-free business loan",
+    "benefitAmount": "Shishu: up to Rs.50,000; Kishor: Rs.50,000-5 lakh; Tarun: Rs.5-10 lakh; Tarun Plus: up to Rs.20 lakh",
+    "applicationMode": "Any bank/NBFC/MFI branch / udyamimitra.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "business proof/plan",
+      "bank account"
+    ],
+    "officialWebsite": "https://www.mudra.org.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS021",
+    "name": "Pradhan Mantri Vaya Vandana Yojana (PMVVY)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Finance / LIC of India",
+    "category": "Senior Citizen Pension",
+    "targetGroup": "Senior citizens seeking assured pension via lump-sum investment",
+    "eligibilityRules": {
+      "minAge": 60,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Retired / senior citizen"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": []
+    },
+    "benefitType": "Assured pension against one-time purchase price",
+    "benefitAmount": "Guaranteed return ~7.4% p.a. (rate revised periodically), paid monthly/quarterly/annually",
+    "applicationMode": "LIC branch / licindia.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "age proof",
+      "bank account"
+    ],
+    "officialWebsite": "https://licindia.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS022",
+    "name": "Pradhan Mantri Shram Yogi Maandhan (PM-SYM)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Labour & Employment",
+    "category": "Unorganized Worker Pension",
+    "targetGroup": "Unorganized sector workers (street vendors, domestic workers, rickshaw pullers, etc.)",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": 40,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Unorganized sector worker earning up to Rs.15",
+        "000/month",
+        "not covered under EPFO/ESIC/NPS"
+      ],
+      "maxAnnualIncomeINR": 180000,
+      "landHoldingMaxHectare": null,
+      "exclusions": [
+        "Income-tax payers",
+        "EPFO/ESIC/NPS members",
+        "organized sector workers"
+      ]
+    },
+    "benefitType": "Voluntary contributory pension",
+    "benefitAmount": "Rs.3,000/month guaranteed pension after age 60 (matching government contribution)",
+    "applicationMode": "CSC / maandhan.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "bank account",
+      "mobile number"
+    ],
+    "officialWebsite": "https://maandhan.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS023",
+    "name": "One Stop Centre Scheme (Sakhi)",
+    "level": "Central (state-implemented)",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Women & Child Development",
+    "category": "Women Safety & Support",
+    "targetGroup": "Women affected by violence (domestic, sexual, workplace, cyber, etc.)",
+    "eligibilityRules": {
+      "minAge": null,
+      "maxAge": null,
+      "gender": "Female",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": []
+    },
+    "benefitType": "Integrated support (medical, legal, police, psychosocial counselling, shelter)",
+    "benefitAmount": "Free of cost support services (up to 5 days temporary shelter)",
+    "applicationMode": "Walk-in at district One Stop Centre / Women Helpline 181",
+    "documentsRequired": [
+      "Any ID proof (not mandatory for emergency access)"
+    ],
+    "officialWebsite": "https://wcd.nic.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS024",
+    "name": "PM Street Vendor's AtmaNirbhar Nidhi (PM SVANidhi)",
+    "level": "Central",
+    "state": "All India (urban)",
+    "ministryDepartment": "Ministry of Housing & Urban Affairs",
+    "category": "Urban Livelihood / Micro-credit",
+    "targetGroup": "Urban street vendors (with or without a Certificate of Vending)",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Street vendor / hawker"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": []
+    },
+    "benefitType": "Working capital loan (collateral-free, escalating)",
+    "benefitAmount": "Rs.10,000 (1st loan) -> Rs.20,000 -> Rs.50,000, with interest subsidy on timely repayment",
+    "applicationMode": "Urban Local Body / pmsvanidhi.mohua.gov.in",
+    "documentsRequired": [
+      "Aadhaar card",
+      "Certificate of Vending/Letter of Recommendation",
+      "bank account"
+    ],
+    "officialWebsite": "https://pmsvanidhi.mohua.gov.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS025",
+    "name": "National Handicapped Finance and Development Corporation (NHFDC) Loan Scheme",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Social Justice & Empowerment",
+    "category": "Disability Welfare / Self-Employment",
+    "targetGroup": "Persons with disabilities (40% or more) seeking self-employment",
+    "eligibilityRules": {
+      "minAge": 18,
+      "maxAge": null,
+      "gender": "Any",
+      "socialCategory": [
+        "Persons with Disabilities"
+      ],
+      "occupation": [
+        "Aspiring self-employed / small business owner"
+      ],
+      "maxAnnualIncomeINR": 150000,
+      "landHoldingMaxHectare": null,
+      "exclusions": []
+    },
+    "benefitType": "Concessional loan for self-employment/business",
+    "benefitAmount": "Up to Rs.25 lakh (project-based) at concessional interest rates (4-8%)",
+    "applicationMode": "State Channelizing Agency / nhfdc.nic.in",
+    "documentsRequired": [
+      "Disability certificate (UDID)",
+      "Aadhaar card",
+      "project report",
+      "income certificate",
+      "bank account"
+    ],
+    "officialWebsite": "https://nhfdc.nic.in",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  },
+  {
+    "schemeId": "CS026",
+    "name": "Beti Bachao Beti Padhao (BBBP)",
+    "level": "Central",
+    "state": "All India",
+    "ministryDepartment": "Ministry of Women & Child Development",
+    "category": "Girl Child Welfare / Education",
+    "targetGroup": "Girl children and their families in low child-sex-ratio districts",
+    "eligibilityRules": {
+      "minAge": null,
+      "maxAge": null,
+      "gender": "Female",
+      "socialCategory": [
+        "Any"
+      ],
+      "occupation": [
+        "Any"
+      ],
+      "maxAnnualIncomeINR": null,
+      "landHoldingMaxHectare": null,
+      "exclusions": []
+    },
+    "benefitType": "Awareness, education enablement, and convergence with schemes like SSY/scholarships",
+    "benefitAmount": "No direct cash benefit; enables access to linked schemes",
+    "applicationMode": "District Programme Officer / Anganwadi Centre",
+    "documentsRequired": [
+      "Birth certificate",
+      "Aadhaar card (as applicable for linked scheme)"
+    ],
+    "officialWebsite": "https://wcd.nic.in/bbbp-schemes",
+    "lastVerified": "2026-07-17T04:56:29.320Z",
+    "isActive": true
+  }
+]

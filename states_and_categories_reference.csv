@@ -1,0 +1,51 @@
+field_type,code,label,notes
+state,AP,Andhra Pradesh,State
+state,AR,Arunachal Pradesh,State
+state,AS,Assam,State
+state,BR,Bihar,State
+state,CG,Chhattisgarh,State
+state,GA,Goa,State
+state,GJ,Gujarat,State
+state,HR,Haryana,State
+state,HP,Himachal Pradesh,State
+state,JH,Jharkhand,State
+state,KA,Karnataka,State
+state,KL,Kerala,State
+state,MP,Madhya Pradesh,State
+state,MH,Maharashtra,State
+state,MN,Manipur,State
+state,ML,Meghalaya,State
+state,MZ,Mizoram,State
+state,NL,Nagaland,State
+state,OD,Odisha,State
+state,PB,Punjab,State
+state,RJ,Rajasthan,State
+state,SK,Sikkim,State
+state,TN,Tamil Nadu,State
+state,TS,Telangana,State
+state,TR,Tripura,State
+state,UP,Uttar Pradesh,State
+state,UK,Uttarakhand,State
+state,WB,West Bengal,State
+state,AN,Andaman and Nicobar Islands,Union Territory
+state,CH,Chandigarh,Union Territory
+state,DNHDD,Dadra and Nagar Haveli and Daman and Diu,Union Territory
+state,DL,Delhi (NCT),Union Territory
+state,JK,Jammu and Kashmir,Union Territory
+state,LA,Ladakh,Union Territory
+state,LD,Lakshadweep,Union Territory
+state,PY,Puducherry,Union Territory
+social_category,GEN,General / Unreserved,Social category used in eligibility rules
+social_category,EWS,Economically Weaker Section,Income/asset-based reservation category (non-SC/ST/OBC)
+social_category,OBC,Other Backward Class,Social category
+social_category,SC,Scheduled Caste,Social category
+social_category,ST,Scheduled Tribe,Social category
+social_category,MIN,Minority (religious),e.g. Muslim, Christian, Sikh, Buddhist, Jain, Parsi
+household_type,BPL,Below Poverty Line,State-notified poverty classification
+household_type,APL,Above Poverty Line,State-notified poverty classification
+household_type,SECC,SECC-2011 listed,Socio-Economic Caste Census 2011 deprivation criteria (used by PM-JAY, PMAY-G)
+disability_band,40,40% or more benchmark disability,Threshold used by several disability schemes
+disability_band,80,80% or more (severe/multiple disability),Higher threshold used by NSAP disability pension
+income_slab,EWS,Up to Rs.3,00,000/year,Used in PMAY-U and similar urban housing schemes
+income_slab,LIG,Rs.3,00,001 - Rs.6,00,000/year,Used in PMAY-U
+income_slab,MIG,Rs.6,00,001 - Rs.9,00,000/year,Used in PMAY-U

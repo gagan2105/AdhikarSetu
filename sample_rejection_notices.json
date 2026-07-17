@@ -1,0 +1,74 @@
+[
+  {
+    "notice_id": "R001",
+    "scheme_name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "notice_type": "Application Rejection",
+    "state": "Bihar",
+    "original_notice_text": "Applicant reference no. BR-PMK-2026-441209: Your application under PM-KISAN has been REJECTED at the Revenue Officer verification stage. Reason code: LR-04 (Land record not seeded / Aadhaar-Land linkage mismatch). Applicant is advised to visit the concerned Tehsil office with original land ownership documents (Khatauni/Khasra) for re-verification. No further installment will be processed until land seeding status is updated to 'Yes' in the PM-KISAN portal.",
+    "likely_rejection_reason_plain_language": "Your land records in the government system are not correctly matched to your Aadhaar number, so the Tehsil (revenue) office could not confirm you actually own the land you registered.",
+    "suggested_next_step": "Visit the Tehsil/revenue office with original land documents (Khatauni/Khasra extract) and Aadhaar to get land seeding corrected, then request portal status update."
+  },
+  {
+    "notice_id": "R002",
+    "scheme_name": "Ayushman Bharat - PM-JAY",
+    "notice_type": "Ayushman Card Application Rejection",
+    "state": "Uttar Pradesh",
+    "original_notice_text": "Beneficiary Search Result: NOT FOUND in SECC-2011 / PMJAY beneficiary database for the entered Aadhaar/Ration Card combination. Card generation request UP-PMJAY-889213 stands CLOSED. Applicant may approach the nearest Common Service Centre (CSC) or Ayushman Mitra at the district hospital for manual grievance registration if believed to be eligible under State Extension List.",
+    "likely_rejection_reason_plain_language": "Your family's name does not appear in the 2011 government survey list (SECC-2011) that PM-JAY uses to decide who is eligible, and your state has not separately added your family to its own extension list either.",
+    "suggested_next_step": "Visit the nearest CSC or the Ayushman Mitra desk at a government hospital, ask for a manual grievance to check the State Extension List, and ask if your family qualifies under any of the automatic urban-occupation categories."
+  },
+  {
+    "notice_id": "R003",
+    "scheme_name": "Post-Matric Scholarship for ST Students",
+    "notice_type": "Scholarship Application Rejection",
+    "state": "Chhattisgarh",
+    "original_notice_text": "NSP Application ID 2026CG0079231: Application status - REJECTED by Institute Verification Officer. Remarks: 'Income certificate submitted is dated prior to current financial year and does not conform to Annexure-II format prescribed under scheme guidelines. Bonafide certificate also missing signature of competent authority.' Applicant may re-apply only in the next scholarship cycle; current cycle application cannot be reopened.",
+    "likely_rejection_reason_plain_language": "Two paperwork problems: (1) your income certificate was issued for an earlier year, not the current financial year, and it wasn't in the exact format the scheme requires; (2) your college's bonafide-student certificate was missing the required signature from an authorized official.",
+    "suggested_next_step": "For the next application cycle, get a fresh income certificate in Annexure-II format for the current financial year from the Tehsildar, and get the institute bonafide certificate re-signed by the Principal/Registrar before submitting."
+  },
+  {
+    "notice_id": "R004",
+    "scheme_name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+    "notice_type": "Beneficiary List Exclusion Notice",
+    "state": "Madhya Pradesh",
+    "original_notice_text": "Gram Sabha Notice dated 12-06-2026: The name of the applicant has been EXCLUDED from the PMAY-G permanent waitlist 2026-27 under exclusion criterion E-3 (household possesses a three/four-wheeler motorized vehicle as per socio-economic survey record). Objections, if any, may be raised in writing to the Gram Panchayat Secretary within 15 days of this notice along with supporting evidence.",
+    "likely_rejection_reason_plain_language": "The government survey shows your household owns a motorized three- or four-wheeler vehicle, which is one of the automatic disqualifying conditions for this rural housing scheme, regardless of your income.",
+    "suggested_next_step": "If the vehicle record is incorrect or the vehicle has since been sold/does not belong to your household, submit a written objection to the Gram Panchayat Secretary within 15 days with proof (e.g., RTO record, sale deed, or an affidavit)."
+  },
+  {
+    "notice_id": "R005",
+    "scheme_name": "National Social Assistance Programme - Old Age Pension (IGNOAPS)",
+    "notice_type": "Pension Application Rejection",
+    "state": "Rajasthan",
+    "original_notice_text": "Pension Case No. RJ-OAP-2026-33012: Application REJECTED by Sub-Divisional Officer. Grounds: Applicant's household does not figure in the currently notified BPL list of the Gram Panchayat; age proof submitted (self-declaration) not accepted as primary document under scheme norms; secondary age document (Voter ID/Aadhaar with DOB) required.",
+    "likely_rejection_reason_plain_language": "Two issues: your household is not on the current official BPL (Below Poverty Line) list for your village, and the age proof you gave (a simple self-declaration) isn't accepted — the office needs a document like your Voter ID or Aadhaar that shows your date of birth.",
+    "suggested_next_step": "Check your BPL list status at the Gram Panchayat and file for inclusion if wrongly left out; resubmit the pension application with Aadhaar or Voter ID as age proof instead of a self-declaration."
+  },
+  {
+    "notice_id": "R006",
+    "scheme_name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "notice_type": "Maternity Benefit Installment Rejection",
+    "state": "Assam",
+    "original_notice_text": "PMMVY-CAS Reference ASM-2026-107744: 2nd installment request REJECTED. Reason: 'Ante-natal checkup record not uploaded within stipulated period (150 days of LMP) as per scheme condition for release of Installment-2.' Beneficiary is requested to upload ANC record through Anganwadi Worker at the earliest to reinstate the claim.",
+    "likely_rejection_reason_plain_language": "The scheme requires proof of at least one ante-natal checkup to be uploaded within 150 days of your pregnancy start date to release the second payment, and this record was not uploaded in time.",
+    "suggested_next_step": "Visit the Anganwadi Centre with your Mother and Child Protection (MCP) card so the Anganwadi Worker can upload the ante-natal checkup record and reinstate the installment claim."
+  },
+  {
+    "notice_id": "R007",
+    "scheme_name": "Stand-Up India Scheme",
+    "notice_type": "Bank Loan Application Rejection",
+    "state": "Karnataka",
+    "original_notice_text": "Loan Application Ref. SBI-SUI-2026-KA-5521: Application declined by sanctioning authority. Remarks: 'Applicant's proposed enterprise is an expansion of an existing unit registered under the same PAN since 2022 and therefore does not qualify as a Greenfield enterprise under Stand-Up India guidelines. Applicant may explore MUDRA (Tarun) or CGTMSE-backed credit facility for expansion financing.'",
+    "likely_rejection_reason_plain_language": "Stand-Up India is only for brand-new (first-time) businesses. Since your PAN shows you already registered a similar business back in 2022, the bank treated this as an expansion, not a new venture, so it doesn't qualify under this particular scheme.",
+    "suggested_next_step": "Consider applying instead under PM Mudra Yojana (Tarun category) or a CGTMSE-backed loan, which are designed for expanding existing small businesses rather than only first-time ventures."
+  },
+  {
+    "notice_id": "R008",
+    "scheme_name": "e-Shram Card Registration",
+    "notice_type": "Registration Rejection",
+    "state": "Gujarat",
+    "original_notice_text": "e-Shram Registration Attempt Failed: UAN could not be generated. System remark: 'Aadhaar-linked mobile OTP verification failed 3 times' and 'PAN record indicates applicant is a registered EPFO member (UAN: GJ-EPF-XXXXXX), hence not eligible as unorganised worker under e-Shram scheme guidelines.'",
+    "likely_rejection_reason_plain_language": "Two separate problems: the OTP sent to your Aadhaar-linked mobile failed to verify, and more importantly, government records show you are already an EPFO member (in the organized sector), which makes you ineligible for the e-Shram card meant for unorganized workers.",
+    "suggested_next_step": "If you believe the EPFO record is outdated (e.g., you left that job long ago), get it corrected at the nearest EPFO office first; also ensure your Aadhaar-linked mobile number is active and update it if needed before attempting e-Shram registration again."
+  }
+]

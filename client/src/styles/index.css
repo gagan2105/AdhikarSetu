@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-wider text-green-deep;
+  }
+
+  /* Accessible focus ring style */
+  :focus-visible {
+    @apply outline-none ring-4 ring-sky ring-offset-2 ring-offset-paper;
+  }
+}
+
+@layer components {
+  .btn-base {
+    @apply font-sans font-semibold text-[15px] px-[22px] py-[13px] rounded-lg border-2 border-green-deep cursor-pointer transition-all duration-150 flex items-center gap-2 select-none disabled:opacity-45 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none active:scale-[0.98];
+  }
+
+  .btn-primary {
+    @apply btn-base bg-green-deep text-paper hover:-translate-y-0.5 hover:shadow-[4px_4px_0_theme(colors.yellow)];
+  }
+
+  .btn-secondary {
+    @apply btn-base bg-paper text-green-deep hover:-translate-y-0.5 hover:shadow-[4px_4px_0_theme(colors.green-deep)];
+  }
+
+  .btn-small {
+    @apply text-xs font-semibold px-3 py-1.5 rounded border border-green-deep bg-paper text-green-deep hover:bg-green-deep hover:text-paper transition-all active:scale-95;
+  }
+  
+  .btn-small-audio {
+    @apply text-xs font-semibold px-3 py-1.5 rounded border border-sky bg-paper text-sky hover:bg-sky hover:text-paper transition-all active:scale-95;
+  }
+
+  /* Signature Milestone Post Motif class */
+  .milestone-post {
+    @apply rounded-t-lg rounded-b-sm border-b-8 shadow-sm;
+  }
+}
+
+/* Custom pulse animations for microphone voice recording */
+@keyframes mic-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(181, 80, 46, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(181, 80, 46, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(181, 80, 46, 0);
+  }
+}
+
+.mic-listening {
+  animation: mic-pulse 1.2s infinite;
+}
+
+/* Spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-custom {
+  animation: spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic-listening {
+    animation: none;
+  }
+  .animate-spin-custom {
+    animation: none;
+  }
+}
